@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شهاب البغدادي سولار — Shihab Al-Baghdadi Solar</title>
+  <meta name="description" content="نصمم ونركّب أنظمة الطاقة الشمسية في مصر. سكني، تجاري، صناعي، زراعي." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #F4F1E8;
+      --bg-2:      #ECE7D8;
+      --ink:       #1A1815;
+      --ink-2:     #6E665A;
+      --ink-3:     #A39A8A;
+      --line:      #D8D2C0;
+      --line-soft: #E5E0CE;
+      --accent:    #4A5F4A;
+      --accent-2:  #6B7A6B;
+
+      --f-ar: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+      --f-en: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-ar);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; background: none; border: 0; color: inherit; }
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    [lang="en"] { font-family: var(--f-en); direction: ltr; }
+    .en { font-family: var(--f-en); direction: ltr; }
+    .ar { font-family: var(--f-ar); direction: rtl; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 720px) { .wrap { padding: 0 40px; } }
+
+    hr { height: 1px; background: var(--line); border: 0; width: 100%; }
+
+    /* =========================================================
+       UTILITY BAR
+    ========================================================= */
+    .util {
+      font-family: var(--f-en);
+      font-size: 12.5px;
+      color: var(--ink-2);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .util .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .util a { color: var(--ink-2); }
+    .util a:hover { color: var(--ink); }
+    .util-l, .util-r { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .util-l span, .util-r span { color: var(--ink-2); }
+    .util .sep { color: var(--ink-3); margin: 0 2px; }
+
+    /* =========================================================
+       NAV
+    ========================================================= */
+    .nav { padding: 22px 0; }
+    .nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid; place-items: center;
+      font-family: var(--f-ar);
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-text .a { font-weight: 600; font-size: 16px; color: var(--ink); }
+    .brand-text .b { font-family: var(--f-en); font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+
+    .menu { display: none; gap: 28px; font-size: 14px; }
+    .menu a { color: var(--ink-2); }
+    .menu a:hover { color: var(--ink); }
+    @media (min-width: 880px) { .menu { display: flex; } }
+
+    .nav-cta {
+      font-family: var(--f-en);
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero { padding: 80px 0 100px; }
+    .hero h1 {
+      font-weight: 600;
+      font-size: clamp(32px, 5.4vw, 56px);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      max-width: 720px;
+    }
+    .hero .en-sub {
+      font-family: var(--f-en);
+      font-size: 15px;
+      color: var(--ink-2);
+      margin-top: 16px;
+      max-width: 560px;
+      line-height: 1.55;
+    }
+    .hero p.ar-sub {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      margin-top: 18px;
+      max-width: 600px;
+    }
+    .hero .cta-row { display: flex; align-items: center; gap: 18px; margin-top: 36px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px;
+      font-family: var(--f-en);
+      font-size: 14px; font-weight: 500;
+      border-radius: 999px;
+      transition: all .2s;
+    }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .hero .note {
+      font-family: var(--f-en);
+      font-size: 12.5px;
+      color: var(--ink-3);
+      margin-top: 32px;
+      letter-spacing: 0.02em;
+    }
+
+    /* =========================================================
+       SECTION DEFAULTS
+    ========================================================= */
+    section { padding: 80px 0; border-top: 1px solid var(--line-soft); }
+    @media (min-width: 720px) { section { padding: 100px 0; } }
+
+    .sec-num {
+      font-family: var(--f-en);
+      font-size: 12px;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+    }
+    .sec-num .ar { color: var(--ink-2); }
+
+    h2 {
+      font-weight: 600;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      max-width: 720px;
+    }
+    h2 em { font-style: normal; color: var(--accent); }
+    h2 .en-line {
+      display: block;
+      font-family: var(--f-en);
+      font-size: 0.7em;
+      color: var(--ink-2);
+      margin-top: 8px;
+      font-weight: 400;
+    }
+
+    .lead {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      max-width: 620px;
+      margin-top: 20px;
+    }
+
+    /* =========================================================
+       ABOUT
+    ========================================================= */
+    .about p { font-size: 17px; line-height: 1.75; color: var(--ink); max-width: 680px; }
+    .about p + p { margin-top: 16px; }
+    .about .sig { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+    .about .sig .name { font-size: 14.5px; color: var(--ink-2); }
+    .about .sig .name strong { display: block; color: var(--ink); font-weight: 600; font-size: 15.5px; margin-bottom: 1px; }
+    .about .meta { font-family: var(--f-en); font-size: 12.5px; color: var(--ink-3); margin-top: 20px; }
+
+    /* =========================================================
+       SERVICES — simple list
+    ========================================================= */
+    .services-list { margin-top: 40px; border-top: 1px solid var(--line); }
+    .svc {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 720px) {
+      .svc { grid-template-columns: 40px 1fr 1.4fr 160px; gap: 32px; align-items: start; }
+    }
+    .svc .n { font-family: var(--f-en); font-size: 13px; color: var(--ink-3); padding-top: 4px; }
+    .svc h3 { font-weight: 600; font-size: 20px; line-height: 1.3; color: var(--ink); }
+    .svc h3 .en { display: block; font-family: var(--f-en); font-size: 14px; font-weight: 400; color: var(--ink-2); margin-top: 4px; }
+    .svc p { font-size: 15.5px; line-height: 1.65; color: var(--ink-2); }
+    .svc .meta { font-family: var(--f-en); font-size: 12.5px; color: var(--ink-3); padding-top: 4px; }
+    .svc .meta .val { color: var(--ink); font-weight: 500; display: block; margin-bottom: 2px; }
+
+    /* =========================================================
+       PROCESS — numbered list
+    ========================================================= */
+    .process-list { margin-top: 40px; border-top: 1px solid var(--line); }
+    .step {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 720px) {
+      .step { grid-template-columns: 40px 1.2fr 1.4fr 140px; gap: 32px; align-items: start; }
+    }
+    .step .n { font-family: var(--f-en); font-size: 13px; color: var(--ink-3); padding-top: 4px; }
+    .step h3 { font-weight: 600; font-size: 19px; line-height: 1.3; color: var(--ink); }
+    .step h3 .en { display: block; font-family: var(--f-en); font-size: 14px; font-weight: 400; color: var(--ink-2); margin-top: 4px; }
+    .step p { font-size: 15.5px; line-height: 1.65; color: var(--ink-2); }
+    .step .meta { font-family: var(--f-en); font-size: 12.5px; color: var(--ink-3); padding-top: 4px; }
+
+    /* =========================================================
+       CASES — simple list
+    ========================================================= */
+    .cases-list { margin-top: 40px; border-top: 1px solid var(--line); }
+    .case-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 720px) {
+      .case-row { grid-template-columns: 70px 1.4fr 1fr 100px 90px; gap: 24px; align-items: center; }
+    }
+    .case-row .tag { font-family: var(--f-en); font-size: 11.5px; letter-spacing: 0.04em; color: var(--ink-3); text-transform: uppercase; padding-top: 4px; }
+    .case-row .title { font-weight: 600; font-size: 16.5px; color: var(--ink); }
+    .case-row .desc { font-size: 14.5px; color: var(--ink-2); }
+    .case-row .when { font-family: var(--f-en); font-size: 13px; color: var(--ink-3); }
+    .case-row .stat { font-family: var(--f-en); font-size: 13.5px; color: var(--ink); font-weight: 500; text-align: left; }
+
+    /* =========================================================
+       STATS
+    ========================================================= */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 40px;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    @media (min-width: 720px) { .stats-row { grid-template-columns: repeat(4, 1fr); } }
+    .stat {
+      padding: 28px 24px 28px 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 720px) { .stat:nth-child(4n) { border-right: 0; } }
+    .stat .n {
+      font-family: var(--f-en);
+      font-size: clamp(36px, 5vw, 52px);
+      line-height: 1;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .stat .l { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
+    .stat .le { font-family: var(--f-en); font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+
+    /* =========================================================
+       TESTIMONIALS
+    ========================================================= */
+    .quotes { background: var(--bg-2); }
+    .q-list { margin-top: 40px; display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
+    @media (min-width: 720px) { .q-list { grid-template-columns: 1fr 1fr; } }
+    .q {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 720px) {
+      .q { padding: 32px 32px 32px 0; border-left: 1px solid var(--line); }
+      .q:nth-child(2n+1) { border-left: 0; padding-left: 0; padding-right: 32px; }
+    }
+    .q blockquote { font-size: 19px; line-height: 1.5; color: var(--ink); font-weight: 500; letter-spacing: -0.005em; }
+    .q .qen { font-family: var(--f-en); font-size: 14px; color: var(--ink-2); line-height: 1.55; margin-top: 14px; direction: ltr; text-align: left; }
+    [dir="rtl"] .q .qen { text-align: right; }
+    .q .who { margin-top: 22px; font-size: 14px; color: var(--ink-2); }
+    .q .who .nm { color: var(--ink); font-weight: 600; display: block; }
+    .q .who .ro { font-family: var(--f-en); font-size: 12px; color: var(--ink-3); margin-top: 2px; display: block; }
+
+    /* =========================================================
+       FAQ
+    ========================================================= */
+    .flist { margin-top: 32px; border-top: 1px solid var(--line); }
+    .fq { border-bottom: 1px solid var(--line); }
+    .fq summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 40px 1fr 20px;
+      gap: 16px;
+      align-items: start;
+      padding: 24px 0;
+    }
+    .fq summary::-webkit-details-marker { display: none; }
+    .fq .n { font-family: var(--f-en); font-size: 13px; color: var(--ink-3); padding-top: 4px; }
+    .fq .q { font-weight: 600; font-size: 17px; line-height: 1.4; color: var(--ink); border: 0; padding: 0; }
+    .fq .qe { font-family: var(--f-en); font-size: 14px; font-weight: 400; color: var(--ink-2); display: block; margin-top: 3px; }
+    .fq .pm { font-family: var(--f-en); font-size: 18px; color: var(--ink-2); padding-top: 0; transition: transform .2s; line-height: 1; }
+    details[open] .fq .pm { transform: rotate(45deg); }
+    .fq .a { padding: 0 0 24px 56px; font-size: 15.5px; line-height: 1.7; color: var(--ink-2); max-width: 700px; }
+    .fq .a .ae { font-family: var(--f-en); font-size: 14px; color: var(--ink-3); display: block; margin-top: 10px; direction: ltr; text-align: left; }
+    [dir="rtl"] .fq .a .ae { text-align: right; }
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+    .contact { background: var(--bg-2); }
+    .ct-grid { display: grid; grid-template-columns: 1fr; gap: 48px; margin-top: 40px; }
+    @media (min-width: 720px) { .ct-grid { grid-template-columns: 1fr 1.2fr; gap: 64px; } }
+    .ct-info { border-top: 1px solid var(--line); padding-top: 24px; }
+    .ct-row { display: grid; grid-template-columns: 90px 1fr; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .ct-row:last-child { border-bottom: 0; }
+    .ct-row .k { font-family: var(--f-en); font-size: 12px; color: var(--ink-3); padding-top: 3px; letter-spacing: 0.02em; }
+    .ct-row .v { font-size: 15.5px; color: var(--ink); line-height: 1.5; }
+    .ct-row .v .ven { font-family: var(--f-en); font-size: 13.5px; color: var(--ink-2); display: block; margin-top: 3px; direction: ltr; text-align: right; }
+    .ct-row .v .small { font-size: 13px; color: var(--ink-2); display: block; margin-top: 3px; }
+    .ct-row a:hover { color: var(--accent); }
+
+    .ct-form { border-top: 1px solid var(--line); padding-top: 24px; }
+    .ct-form .row { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 18px; }
+    @media (min-width: 600px) { .ct-form .row.two { grid-template-columns: 1fr 1fr; } }
+    .ct-form label { display: block; font-family: var(--f-en); font-size: 12px; color: var(--ink-3); margin-bottom: 6px; letter-spacing: 0.02em; }
+    .ct-form input, .ct-form select, .ct-form textarea {
+      width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line);
+      color: var(--ink); padding: 10px 0; font-family: var(--f-ar); font-size: 16px; outline: 0;
+      transition: border-color .2s;
+    }
+    .ct-form input::placeholder, .ct-form textarea::placeholder { color: var(--ink-3); }
+    .ct-form input:focus, .ct-form select:focus, .ct-form textarea:focus { border-color: var(--ink); }
+    .ct-form textarea { resize: vertical; min-height: 110px; line-height: 1.55; }
+    .ct-form .submit {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--ink); color: var(--bg);
+      padding: 12px 22px; border-radius: 999px;
+      font-family: var(--f-en); font-size: 14px; font-weight: 500;
+      margin-top: 16px; transition: background .2s;
+    }
+    .ct-form .submit:hover { background: var(--accent); }
+    .ct-form .agree { font-size: 12.5px; color: var(--ink-3); margin-top: 14px; line-height: 1.5; }
+    .ct-form .agree a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer { padding: 60px 0 32px; border-top: 1px solid var(--line-soft); }
+    .ft-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 720px) { .ft-grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; } }
+    .ft-brand p { font-size: 14.5px; line-height: 1.65; color: var(--ink-2); max-width: 320px; margin-top: 12px; }
+    .ft-col h4 { font-family: var(--f-en); font-size: 12px; color: var(--ink-3); margin-bottom: 14px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+    .ft-col ul { list-style: none; display: grid; gap: 10px; }
+    .ft-col a { font-size: 14px; color: var(--ink-2); }
+    .ft-col a:hover { color: var(--ink); }
+    .ft-col .en { font-family: var(--f-en); font-size: 12.5px; color: var(--ink-3); display: block; margin-top: 1px; }
+
+    .ft-bot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding-top: 32px; margin-top: 48px; border-top: 1px solid var(--line-soft);
+      font-size: 12.5px; color: var(--ink-3);
+    }
+    .ft-bot .l { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    .ft-bot a { color: var(--ink-3); }
+    .ft-bot a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+
+  <!-- ================= UTILITY BAR ================= -->
+  <div class="util">
+    <div class="wrap">
+      <div class="util-l">
+        <span class="ar">القاهرة، مدينة نصر · شارع عباس العقاد</span>
+      </div>
+      <div class="util-r">
+        <a href="tel:+201001234567" class="en" dir="ltr">+20 100 123 4567</a>
+        <span class="sep">·</span>
+        <span class="en" dir="ltr">Sun–Thu · 9:00–18:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <div class="wrap">
+      <a href="#" class="brand" aria-label="شهاب البغدادي سولار">
+        <div class="brand-mark" aria-hidden="true">ش</div>
+        <div class="brand-text">
+          <span class="a ar">شهاب البغدادي سولار</span>
+          <span class="b en" dir="ltr">Shihab Al-Baghdadi · Solar</span>
+        </div>
+      </a>
+
+      <nav class="menu" aria-label="القائمة الرئيسية">
+        <a href="#about">القصة</a>
+        <a href="#services">الخدمات</a>
+        <a href="#process">الإجراء</a>
+        <a href="#cases">مشاريع</a>
+        <a href="#faq">أسئلة</a>
+      </nav>
+
+      <a href="#contact" class="nav-cta en" dir="ltr">Contact</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="ar">نصمم ونركّب أنظمة الطاقة الشمسية في مصر.</h1>
+      <p class="en-sub en" dir="ltr">Solar systems, designed and installed across Egypt — homes, factories, farms, and buildings.</p>
+      <p class="ar-sub ar">سكني، تجاري، صناعي، زراعي. هندسة صادقة، مكونات من أفضل المصنعين، وتركيب لا يخذل صاحبه بعد سنة.</p>
+
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary ar">تواصل معنا</a>
+        <a href="#services" class="btn btn-ghost en" dir="ltr">See our services</a>
+      </div>
+
+      <p class="note en" dir="ltr">A small engineering team. No call center.</p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="sec-num"><span class="ar">القصة</span> <span class="en" dir="ltr">— The story</span></div>
+      <h2 class="ar">بدأنا عام ٢٠١٤ كفريق صغير. <em>الفكرة بسيطة</em>:<span class="en-line">Start with what's annoying. Make it less so.</span></h2>
+
+      <p class="ar" style="margin-top:32px">شهاب البغdادي سولار بدأت عام ٢٠١٤ في مدينة نصر. كنّا فريقًا صغيرًا من المهندسين — تركّب ألواحًا على أسطح المنازل في القاهرة، ثم المصانع، ثم المزارع. ما لبث أن انتشر الاسم في المحافظات، وبدأنا نخدم ٢٧ محافظة.</p>
+      <p class="ar">اليوم، لا نزال نفس الفريق. نصمم هندسيًا قبل أن نركّب. نختار المكونات من مصنعين معتمدين. ونبقى مع العميل بعد التركيب بعقود صيانة حقيقية. <em>معظم عملائنا يأتون عن طريق توصية. لا نعلن كثيرًا. لا نحتاج لذلك.</em></p>
+
+      <div class="sig">
+        <div>
+          <div class="name ar"><strong>م. شهاب البغdادي</strong>المؤسس</div>
+        </div>
+      </div>
+
+      <div class="meta en" dir="ltr">Last updated · January 2026</div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-num"><span class="ar">الخدمات</span> <span class="en" dir="ltr">— What we do</span></div>
+      <h2 class="ar">خمسة أنظمة، <em>حجم لكل احتياج</em>.<span class="en-line">Five systems, sized for every need.</span></h2>
+
+      <div class="services-list">
+        <div class="svc">
+          <div class="n">01</div>
+          <h3 class="ar">سكني<span class="en">Residential</span></h3>
+          <p class="ar">منازل، فلل، شقق، ومجمعات سكنية. أنظمة متّصلة بالشبكة (On‑Grid) أو مع بطاريات (Hybrid) لتجاوز انقطاعات الكهرباء.</p>
+          <div class="meta en" dir="ltr"><span class="val">3–15 kW</span>on-grid &amp; hybrid</div>
+        </div>
+        <div class="svc">
+          <div class="n">02</div>
+          <h3 class="ar">تجاري<span class="en">Commercial</span></h3>
+          <p class="ar">محلات، مكاتب، مطاعم، فنادق، ومراكز تسوّق. نقلّل فاتورة الكهرباء الشهرية ونحسّن صورة المنشأة كعلامة مسؤولة.</p>
+          <div class="meta en" dir="ltr"><span class="val">20–250 kW</span>roof &amp; carport</div>
+        </div>
+        <div class="svc">
+          <div class="n">03</div>
+          <h3 class="ar">صناعي<span class="en">Industrial</span></h3>
+          <p class="ar">مصانع، مستودعات، وورش. أنظمة بقدرات ميغاواطية مع حلول تخزين ضخمة وعقود صيانة طويلة الأمد.</p>
+          <div class="meta en" dir="ltr"><span class="val">250 kW–5 MW</span>incl. agri-pumps</div>
+        </div>
+        <div class="svc">
+          <div class="n">04</div>
+          <h3 class="ar">زراعي<span class="en">Agricultural</span></h3>
+          <p class="ar">تشغيل طلمبات الري، تبريد مزارع الدواجن، ومضخات المياه. حلول Off‑Grid لمناطق لا تصلها شبكة الكهرباء.</p>
+          <div class="meta en" dir="ltr"><span class="val">5–500 kW</span>off-grid &amp; hybrid</div>
+        </div>
+        <div class="svc">
+          <div class="n">05</div>
+          <h3 class="ar">صيانة ومراقبة<span class="en">Maintenance &amp; O&amp;M</span></h3>
+          <p class="ar">عقود صيانة دورية، تنظيف ألواح، فحص انفرترات، واستبدال بطاريات. نخدم أنظمتنا وأنظمة غيرنا.</p>
+          <div class="meta en" dir="ltr"><span class="val">Annual contracts</span>24/7 monitoring</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-num"><span class="ar">الإجراء</span> <span class="en" dir="ltr">— How it works</span></div>
+      <h2 class="ar">ست خطوات من أول زيارة <em>إلى آخر كيلوواط</em>.<span class="en-line">Six steps, from first visit to final kilowatt.</span></h2>
+
+      <div class="process-list">
+        <div class="step">
+          <div class="n">01</div>
+          <h3 class="ar">زيارة ومعاينة<span class="en">Site visit &amp; survey</span></h3>
+          <p class="ar">نزور الموقع، نعاين السطح أو الأرض، ندرس الظلال والاتجاهات، ونقيس استهلاكك الفعلي على مدار ١٢ شهرًا.</p>
+          <div class="meta en" dir="ltr">1 day</div>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3 class="ar">تصميم هندسي<span class="en">Engineering design</span></h3>
+          <p class="ar">مخططات كهربائية، حساب أحمال، اختيار مكونات، ومحاكاة إنتاج سنوي باستخدام PVsyst.</p>
+          <div class="meta en" dir="ltr">3–7 days</div>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3 class="ar">عرض سعر مفصّل<span class="en">Detailed quotation</span></h3>
+          <p class="ar">عرض سعر شفاف، بندًا ببند: ألواح، انفرترات، بطاريات، هيكل تركيب، كابلات، عمالة، وضمان. لا مفاجآت.</p>
+          <div class="meta en" dir="ltr">After design</div>
+        </div>
+        <div class="step">
+          <div class="n">04</div>
+          <h3 class="ar">توريد وتركيب<span class="en">Supply &amp; installation</span></h3>
+          <p class="ar">نورّد المكونات من وكلاء معتمدين — LONGi، JA Solar، Huawei، Pylontech. فريقنا يركّب النظام ويختبره.</p>
+          <div class="meta en" dir="ltr">7–21 days</div>
+        </div>
+        <div class="step">
+          <div class="n">05</div>
+          <h3 class="ar">تشغيل وتسليم<span class="en">Commissioning &amp; handover</span></h3>
+          <p class="ar">نُشغّل النظام، نختبره، وندرّبك على المتابعة عبر تطبيق المراقبة (Huawei FusionSolar أو ما يعادله).</p>
+          <div class="meta en" dir="ltr">1–3 days</div>
+        </div>
+        <div class="step">
+          <div class="n">06</div>
+          <h3 class="ar">ضمان وصيانة<span class="en">Warranty &amp; aftercare</span></h3>
+          <p class="ar">ضمان ٢٥ سنة على الألواح، ١٠ سنوات على الانفرترات، وعقود صيانة دورية اختيارية. نبقى معك طوال عمر النظام.</p>
+          <div class="meta en" dir="ltr">25 years</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CASES ================= -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-num"><span class="ar">مشاريع منجزة</span> <span class="en" dir="ltr">— Recent projects</span></div>
+      <h2 class="ar">عينة من مشاريعنا الأخيرة<span class="en-line">A few recent projects.</span></h2>
+      <p class="lead ar">سكني، تجاري، صناعي، زراعي — من القاهرة إلى أسوان. لا نعرض أسماء العملاء — نعرض ما ركّبناه.</p>
+
+      <div class="cases-list">
+        <div class="case-row">
+          <div class="tag">Solar</div>
+          <div class="title ar">فيلا سكنية</div>
+          <div class="desc ar">القاهرة · هليوبوليس</div>
+          <div class="when en" dir="ltr">Dec 2025</div>
+          <div class="stat en" dir="ltr">12 kW</div>
+        </div>
+        <div class="case-row">
+          <div class="tag">Solar</div>
+          <div class="title ar">مصنع مواد غذائية</div>
+          <div class="desc ar">الإسكندرية · المنطقة الصناعية</div>
+          <div class="when en" dir="ltr">Nov 2025</div>
+          <div class="stat en" dir="ltr">820 kW</div>
+        </div>
+        <div class="case-row">
+          <div class="tag">Solar</div>
+          <div class="title ar">مول تجاري</div>
+          <div class="desc ar">الجيزة · المهندسين</div>
+          <div class="when en" dir="ltr">Nov 2025</div>
+          <div class="stat en" dir="ltr">180 kW</div>
+        </div>
+        <div class="case-row">
+          <div class="tag">Solar</div>
+          <div class="title ar">مزرعة دواجن — Off-Grid</div>
+          <div class="desc ar">أسوان · طريق الكريمات</div>
+          <div class="when en" dir="ltr">Oct 2025</div>
+          <div class="stat en" dir="ltr">95 kW</div>
+        </div>
+        <div class="case-row">
+          <div class="tag">Solar</div>
+          <div class="title ar">مستشفى خاص</div>
+          <div class="desc ar">المنصورة · وسط المدينة</div>
+          <div class="when en" dir="ltr">Oct 2025</div>
+          <div class="stat en" dir="ltr">250 kW</div>
+        </div>
+        <div class="case-row">
+          <div class="tag">Solar</div>
+          <div class="title ar">مدرسة أهلية</div>
+          <div class="desc ar">الأقصر ·市中心</div>
+          <div class="when en" dir="ltr">Sep 2025</div>
+          <div class="stat en" dir="ltr">60 kW</div>
+        </div>
+        <div class="case-row">
+          <div class="tag">Solar</div>
+          <div class="title ar">منتجع سياحي</div>
+          <div class="desc ar">الغردقة · سهل حشيش</div>
+          <div class="when en" dir="ltr">Sep 2025</div>
+          <div class="stat en" dir="ltr">1.2 MW</div>
+        </div>
+        <div class="case-row">
+          <div class="tag">Solar</div>
+          <div class="title ar">طلمبات ري زراعية</div>
+          <div class="desc ar">الشرقية · صان الحجر</div>
+          <div class="when en" dir="ltr">Aug 2025</div>
+          <div class="stat en" dir="ltr">35 kW</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section>
+    <div class="wrap">
+      <div class="sec-num"><span class="ar">بالأرقام</span> <span class="en" dir="ltr">— By the numbers</span></div>
+      <h2 class="ar">١٢ سنة. <em>ما أنجزناه على الأرض</em>.<span class="en-line">Twelve years. What we actually built.</span></h2>
+
+      <div class="stats-row">
+        <div class="stat">
+          <div class="n">18 MW</div>
+          <div class="l ar">سعة مركّبة</div>
+          <div class="le en" dir="ltr">solar capacity installed</div>
+        </div>
+        <div class="stat">
+          <div class="n">240+</div>
+          <div class="l ar">مشروع منجز</div>
+          <div class="le en" dir="ltr">projects delivered</div>
+        </div>
+        <div class="stat">
+          <div class="n">4,200t</div>
+          <div class="l ar">CO₂ تم تفاديه</div>
+          <div class="le en" dir="ltr">CO₂ avoided</div>
+        </div>
+        <div class="stat">
+          <div class="n">27</div>
+          <div class="l ar">محافظة</div>
+          <div class="le en" dir="ltr">governorates</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="quotes">
+    <div class="wrap">
+      <div class="sec-num"><span class="ar">آراء العملاء</span> <span class="en" dir="ltr">— What people say</span></div>
+      <h2 class="ar">أربعة عملاء. <em>أربع تجارب</em>.<span class="en-line">Four customers. Four experiences.</span></h2>
+
+      <div class="q-list">
+        <div class="q">
+          <blockquote class="ar">ركّبوا نظام ١٢ كيلوواط على سطح الفيلا قبل سنتين. أنتج كما قالوا تمامًا، وخدمة المتابعة ممتازة. أنصح فيهم.</blockquote>
+          <p class="qen en" dir="ltr">"They installed a 12 kW system on our villa two years ago. It produces exactly as they said, and the follow-up is excellent."</p>
+          <div class="who">
+            <span class="nm ar">أبو محمد</span>
+            <span class="ro en" dir="ltr">Homeowner · Cairo</span>
+          </div>
+        </div>
+        <div class="q">
+          <blockquote class="ar">المصنع اشتغل بالكامل على الطاقة الشمسية. وفّرنا ٤٠٪ من فاتورة الكهرباء، وعندنا طاقة احتياطية كاملة. شغل هندسي محترم.</blockquote>
+          <p class="qen en" dir="ltr">"Our factory now runs largely on solar. 40% lower bills, full backup power. Proper engineering work."</p>
+          <div class="who">
+            <span class="nm ar">م. علي</span>
+            <span class="ro en" dir="ltr">Factory owner · Alexandria</span>
+          </div>
+        </div>
+        <div class="q">
+          <blockquote class="ar">الفريق محترف من البداية للنهاية. التصميم كان مفصّلًا، التركيب نظيف، والأسعار واضحة بدون أي إضافات بعد ذلك.</blockquote>
+          <p class="qen en" dir="ltr">"Professional team from start to finish. Detailed design, clean install, transparent pricing — no surprises later."</p>
+          <div class="who">
+            <span class="nm ar">مدير مدرسة</span>
+            <span class="ro en" dir="ltr">School principal · Luxor</span>
+          </div>
+        </div>
+        <div class="q">
+          <blockquote class="ar">طلمبات المزرعة بتشتغل ٢٤ ساعة بدون مولّد. غيّر شكل عملنا. ناس يفهمون الزراعة وأيضًا الكهرباء.</blockquote>
+          <p class="qen en" dir="ltr">"Our farm pumps run 24/7 — no generator. People who understand both farming and electricity."</p>
+          <div class="who">
+            <span class="nm ar">مزارع من الشرقية</span>
+            <span class="ro en" dir="ltr">Farmer · Sharqia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-num"><span class="ar">أسئلة شائعة</span> <span class="en" dir="ltr">— FAQ</span></div>
+      <h2 class="ar">الأسئلة التي تصلنا <em>كثيرًا</em>.<span class="en-line">What people ask us most.</span></h2>
+
+      <div class="flist">
+        <details class="fq" open>
+          <summary>
+            <span class="n">01</span>
+            <span>
+              <div class="q ar">كم تكلفة نظام سكني نموذجي؟</div>
+              <div class="qe en" dir="ltr">How much does a home system cost?</div>
+            </span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="a ar">تبدأ من حوالي ٣٬٥٠٠ دولار لـ ٣ كيلوواط On‑Grid، وتصل إلى ١٢٬٠٠٠ دولار لـ ١٠ كيلوواط مع بطاريات. السعر النهائي يعتمد على حجم الاستهلاك ونوع المكونات. نُعطيك عرض سعر مفصّل بعد زيارة الموقع.
+          <span class="ae en" dir="ltr">A 3 kW on-grid system starts around $3,500; a 10 kW hybrid with batteries runs around $12,000. Final pricing depends on consumption and components. We give a detailed quote after a site visit.</span></div>
+        </details>
+
+        <details class="fq">
+          <summary>
+            <span class="n">02</span>
+            <span>
+              <div class="q ar">كم سنة يستردّ النظام تكلفته؟</div>
+              <div class="qe en" dir="ltr">What's the payback period?</div>
+            </span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="a ar">في المعدّل، ٣–٥ سنوات للمنازل، و٢–٤ سنوات للمصانع. بعدها الكهرباء مجانية لمدة ٢٠+ سنة. هذا بدون احتساب ارتفاع أسعار الكهرباء المستمر.
+          <span class="ae en" dir="ltr">On average 3–5 years for homes, 2–4 years for factories. After that, electricity is essentially free for 20+ years.</span></div>
+        </details>
+
+        <details class="fq">
+          <summary>
+            <span class="n">03</span>
+            <span>
+              <div class="q ar">هل تعمل الأنظمة وقت انقطاع الكهرباء؟</div>
+              <div class="qe en" dir="ltr">Do systems work during outages?</div>
+            </span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="a ar">نعم، بشرط أن يكون النظام هجين (Hybrid) ومعه بطاريات. عند انقطاع الشبكة، يفصل الانفرتر تلقائيًا ويدير الأحمال الأساسية. ننصح بـ Hybrid لمعظم العملاء في مصر بسبب انقطاعات الشبكة.
+          <span class="ae en" dir="ltr">Yes, if the system is hybrid with batteries. The inverter isolates automatically and runs essential loads. We recommend hybrid for most Egyptian clients.</span></div>
+        </details>
+
+        <details class="fq">
+          <summary>
+            <span class="n">04</span>
+            <span>
+              <div class="q ar">ما المكونات التي تستخدمونها؟</div>
+              <div class="qe en" dir="ltr">Which components do you use?</div>
+            </span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="a ar">نعمل فقط مع مصنّعين معتمدين من Tier‑1: ألواح LONGi, JA Solar, Jinko, Trina. انفرترات Huawei, Sungrow, Fronius. بطاريات Pylontech, BYD. كل المكونات موثّقة برقم سيريال وشهادات منشأ.
+          <span class="ae en" dir="ltr">Only Tier-1 manufacturers: panels from LONGi, JA Solar, Jinko, Trina. Inverters from Huawei, Sungrow, Fronius. Batteries from Pylontech, BYD. Every component is serial-tracked and certified.</span></div>
+        </details>
+
+        <details class="fq">
+          <summary>
+            <span class="n">05</span>
+            <span>
+              <div class="q ar">ما الضمانات التي تقدمونها؟</div>
+              <div class="qe en" dir="ltr">What warranty do you offer?</div>
+            </span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="a ar">٢٥ سنة ضمان أداء على الألواح، ١٠–١٢ سنة على الانفرترات، ١٠ سنوات على البطاريات. كل الضمانات موثّقة ومُصدّقة من المصنع. عقود صيانة دورية اختيارية.
+          <span class="ae en" dir="ltr">25 years performance on panels, 10–12 years on inverters, 10 years on batteries. All factory-certified. Optional annual maintenance contracts.</span></div>
+        </details>
+
+        <details class="fq">
+          <summary>
+            <span class="n">06</span>
+            <span>
+              <div class="q ar">هل تخدمون خارج القاهرة؟</div>
+              <div class="qe en" dir="ltr">Do you serve outside Cairo?</div>
+            </span>
+            <span class="pm">+</span>
+          </summary>
+          <div class="a ar">نعم. نخدم ٢٧ محافظة. مكاتبنا في القاهرة والإسكندرية والجيزة. للمشاريع الكبيرة في محافظات أخرى، نُرسل فريقًا متخصصًا ونتكفّل بالإقامة واللوجستيات.
+          <span class="ae en" dir="ltr">Yes — all 27 governorates. Offices in Cairo, Alexandria, and Giza. For large projects elsewhere, we send a dedicated team and cover logistics.</span></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-num"><span class="ar">تواصل</span> <span class="en" dir="ltr">— Get in touch</span></div>
+      <h2 class="ar">ابعث لنا تفاصيل مشروعك. <em>نرد خلال ٢٤ ساعة</em>.<span class="en-line">Tell us about your project. We reply within 24 hours.</span></h2>
+
+      <div class="ct-grid">
+        <div class="ct-info">
+          <div class="ct-row">
+            <div class="k en" dir="ltr">Office</div>
+            <div class="v ar">القاهرة، مدينة نصر
+              <span class="ven en" dir="ltr">Cairo · Nasr City · Abbas El-Aqqad</span>
+            </div>
+          </div>
+          <div class="ct-row">
+            <div class="k en" dir="ltr">Phone</div>
+            <div class="v">
+              <a href="tel:+201001234567" class="en" dir="ltr">+20 100 123 4567</a>
+              <a href="tel:+201112345678" class="en" dir="ltr">+20 111 234 5678</a>
+            </div>
+          </div>
+          <div class="ct-row">
+            <div class="k en" dir="ltr">WhatsApp</div>
+            <div class="v">
+              <a href="https://wa.me/201001234567" class="en" dir="ltr">+20 100 123 4567</a>
+              <span class="small ar">أسرع طريقة للتواصل</span>
+            </div>
+          </div>
+          <div class="ct-row">
+            <div class="k en" dir="ltr">Email</div>
+            <div class="v">
+              <a href="mailto:shihab.baghdadi.solar@gmail.com" class="en" dir="ltr">shihab.baghdadi.solar@gmail.com</a>
+            </div>
+          </div>
+          <div class="ct-row">
+            <div class="k en" dir="ltr">Hours</div>
+            <div class="v ar">الأحد – الخميس
+              <span class="ven en" dir="ltr">9:00 – 18:00</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="ct-form" onsubmit="event.preventDefault(); this.querySelector('.submit').textContent='تم الإرسال ✓'; this.querySelector('.submit').style.background='#4A5F4A';">
+          <div class="row two">
+            <div>
+              <label class="en" for="fn">Name</label>
+              <input id="fn" type="text" placeholder="اسمك الكامل" required />
+            </div>
+            <div>
+              <label class="en" for="ph">Phone</label>
+              <input id="ph" type="tel" class="en" dir="ltr" placeholder="+20 1XX XXX XXXX" required />
+            </div>
+          </div>
+          <div class="row two">
+            <div>
+              <label class="en" for="em">Email</label>
+              <input id="em" type="email" class="en" dir="ltr" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="en" for="city">Governorate</label>
+              <select id="city">
+                <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الأقصر</option><option>أسوان</option><option>شرم الشيخ</option><option>الغردقة</option><option>المنصورة</option><option>الشرقية</option><option>أخرى</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="en" for="tp">System type</label>
+              <select id="tp">
+                <option>سكني — 3 إلى 15 kW</option>
+                <option>تجاري — 20 إلى 250 kW</option>
+                <option>صناعي — 250 kW فما فوق</option>
+                <option>زراعي — طلمبات أو Off-Grid</option>
+                <option>صيانة نظام قائم</option>
+                <option>استفسار عام</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label class="en" for="msg">Project details</label>
+              <textarea id="msg" placeholder="تفاصيل مشروعك — الموقع، الاستهلاك التقريبي، وأي معلومات مهمة…"></textarea>
+            </div>
+          </div>
+          <button class="submit" type="submit">إرسال</button>
+          <p class="agree ar">بإرسال هذا النموذج، توافق على <a href="#">سياسة الخصوصية</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <div class="ft-grid">
+        <div class="ft-brand">
+          <strong class="ar" style="font-size:15px">شهاب البغdادي سولار</strong>
+          <p class="ar">منذ ٢٠١٤، نصمم ونركّب أنظمة الطاقة الشمسية في ٢٧ محافظة مصرية.</p>
+        </div>
+
+        <div class="ft-col">
+          <h4 class="en" dir="ltr">Systems</h4>
+          <ul>
+            <li><a href="#services" class="ar">سكني</a><span class="en" dir="ltr">Residential</span></li>
+            <li><a href="#services" class="ar">تجاري</a><span class="en" dir="ltr">Commercial</span></li>
+            <li><a href="#services" class="ar">صناعي</a><span class="en" dir="ltr">Industrial</span></li>
+            <li><a href="#services" class="ar">زراعي</a><span class="en" dir="ltr">Agricultural</span></li>
+            <li><a href="#services" class="ar">صيانة</a><span class="en" dir="ltr">O&amp;M</span></li>
+          </ul>
+        </div>
+
+        <div class="ft-col">
+          <h4 class="en" dir="ltr">Components</h4>
+          <ul>
+            <li><a href="#services" class="ar">ألواح</a><span class="en" dir="ltr">PV Modules</span></li>
+            <li><a href="#services" class="ar">انفرترات</a><span class="en" dir="ltr">Inverters</span></li>
+            <li><a href="#services" class="ar">بطاريات</a><span class="en" dir="ltr">Batteries</span></li>
+            <li><a href="#services" class="ar">هياكل</a><span class="en" dir="ltr">Mounting</span></li>
+          </ul>
+        </div>
+
+        <div class="ft-col">
+          <h4 class="en" dir="ltr">Contact</h4>
+          <ul>
+            <li><a href="tel:+201001234567" class="en" dir="ltr">+20 100 123 4567</a></li>
+            <li><a href="mailto:shihab.baghdadi.solar@gmail.com" class="en" dir="ltr">Email us</a></li>
+            <li class="ar">القاهرة، مدينة نصر</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ft-bot">
+        <div class="l">
+          <span class="ar">© ٢٠١٤ – ٢٠٢٦</span>
+          <a href="#" class="ar">سياسة الخصوصية</a>
+          <a href="#" class="ar">الشروط</a>
+        </div>
+        <div class="en" dir="ltr">Cairo, Egypt</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          const el = document.querySelector(id);
+          if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        }
+      });
+    });
+
+    // FAQ — only one open at a time
+    document.querySelectorAll('.fq').forEach(d => {
+      d.addEventListener('toggle', () => {
+        if (d.open) { document.querySelectorAll('.fq').forEach(o => { if (o !== d) o.open = false; }); }
+      });
+    });
+  </script>
+</body>
+</html>
